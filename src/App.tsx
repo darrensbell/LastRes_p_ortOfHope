@@ -1,21 +1,23 @@
+
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import * as RRD from 'react-router-dom';
-import ErrorBoundary from './src/components/Layout/ErrorBoundary';
-import LayoutShell from './src/components/Layout/LayoutShell';
+import ErrorBoundary from './components/Layout/ErrorBoundary';
 import { Loader2, WifiOff } from 'lucide-react';
-import MobileNav from './src/components/Layout/MobileNav';
+import MobileNav from './components/Layout/MobileNav';
 
-const { HashRouter, Routes, Route, Navigate } = RRD as any;
+// Fix for environment where react-router-dom types are missing or mismatched
+const { BrowserRouter, Routes, Route } = RRD as any;
 
-const HomeRoute = lazy(() => import('./src/pages/home/index'));
-const DashboardRoute = lazy(() => import('./src/pages/dashboard/index'));
-const EventRoute = lazy(() => import('./src/pages/event/index'));
-const AiSuiteRoute = lazy(() => import('./src/pages/ai-suite/index'));
-const ShowsRoute = lazy(() => import('./src/pages/shows/index'));
-const ForecastingRoute = lazy(() => import('./src/ai/forecasting/ForecastingDashboard'));
+// [04] Route-Level Code Splitting
+const HomeRoute = lazy(() => import('./pages/home/index'));
+const DashboardRoute = lazy(() => import('./pages/dashboard/index'));
+const EventRoute = lazy(() => import('./pages/event/index'));
+const AiSuiteRoute = lazy(() => import('./pages/ai-suite/index'));
+const ShowsRoute = lazy(() => import('./pages/shows/index'));
+const ForecastingRoute = lazy(() => import('./ai/forecasting/ForecastingDashboard'));
 
 const LoadingFallback = () => (
-  <div className="h-screen w-screen flex items-center justify-center bg-[#0B0F19] text-indigo-500">
+  <div className="h-screen w-screen flex items-center justify-center bg-slate-900 text-indigo-400">
     <Loader2 className="w-10 h-10 animate-spin" />
   </div>
 );
@@ -26,8 +28,10 @@ const App: React.FC = () => {
   useEffect(() => {
     const handleOnline = () => setIsOffline(false);
     const handleOffline = () => setIsOffline(true);
+
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
+
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
@@ -36,12 +40,13 @@ const App: React.FC = () => {
 
   return (
     <ErrorBoundary>
-      <HashRouter>
-        <LayoutShell>
+      <BrowserRouter>
+        <div className={`h-screen w-screen overflow-hidden flex flex-col bg-slate-900 text-slate-200 transition-all duration-500 ${isOffline ? 'grayscale' : ''}`}>
+          
           {isOffline && (
-            <div className="bg-red-500 text-white text-xs font-bold text-center py-1 z-[100] flex items-center justify-center gap-2 absolute top-0 left-0 right-0">
+            <div className="bg-red-500 text-white text-xs font-bold text-center py-1 z-[100] flex items-center justify-center gap-2">
               <WifiOff className="w-3 h-3" />
-              OFFLINE MODE
+              OFFLINE MODE - DATA MAY BE STALE
             </div>
           )}
 
@@ -54,13 +59,12 @@ const App: React.FC = () => {
               <Route path="/ai-forecasting" element={<ForecastingRoute />} />
               <Route path="/ai-forecasting/:eventName" element={<ForecastingRoute />} />
               <Route path="/shows" element={<ShowsRoute />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
           
           <MobileNav />
-        </LayoutShell>
-      </HashRouter>
+        </div>
+      </BrowserRouter>
     </ErrorBoundary>
   );
 };

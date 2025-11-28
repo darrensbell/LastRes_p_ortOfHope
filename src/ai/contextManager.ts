@@ -1,6 +1,6 @@
 
-import { EventSummary, SalesVelocityMetric } from "../src/types";
-import { LifecycleBucket } from "../src/services/analytics/lifecycle";
+import { EventSummary, SalesVelocityMetric } from "../types";
+import { LifecycleBucket } from "../services/analytics/lifecycle";
 
 /**
  * ENG-005: AI Token Context Manager

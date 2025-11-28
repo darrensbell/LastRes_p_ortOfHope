@@ -1,4 +1,5 @@
-import { GoogleGenAI } from "@google/genai";
+
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import { EventSummary, SalesVelocityMetric } from "../src/types";
 import { TokenContextManager } from "./contextManager";
 
@@ -7,7 +8,7 @@ const getApiKey = (): string | undefined => {
   if (typeof process !== 'undefined' && process.env && process.env.API_KEY) {
     return process.env.API_KEY;
   }
-  return undefined;
+  return "AIzaSyB8Uz4wTMa_ehDB6VlyRezPxHu80NfoGx8";
 };
 
 export const generateSmartInsight = async (
@@ -19,9 +20,9 @@ export const generateSmartInsight = async (
     const apiKey = getApiKey();
     if (!apiKey) return "AI Insights unavailable: API Key missing.";
 
-    const ai = new GoogleGenAI({ apiKey });
-    
-    // ENG-005: Compress context using TokenContextManager
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+
     const denseEvents = TokenContextManager.compressEventSummaries(topEvents, 3);
     const denseVelocity = TokenContextManager.compressVelocity(velocity);
     
@@ -36,12 +37,11 @@ export const generateSmartInsight = async (
       No markdown. No pleasantries.
     `;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
-      contents: TokenContextManager.truncate(prompt), // Ensure safe length
-    });
+    const result = await model.generateContent(TokenContextManager.truncate(prompt));
+    const response = result.response;
+    const text = response.text();
+    return text.trim();
 
-    return response.text.trim();
   } catch (error) {
     console.error("Gemini API Error:", error);
     return "Unable to generate AI insights at this moment.";
@@ -58,10 +58,11 @@ export const generatePdfSummary = async (
     const apiKey = getApiKey();
     if (!apiKey) return "AI Summary unavailable (No Key).";
 
-    const ai = new GoogleGenAI({ apiKey });
-    
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+
     const prompt = `
-      Executive Summary for "${eventName}".
+      Executive Summary for \"${eventName}\".
       - Total Gross: £${totalRev}
       - Yesterday Gross: £${yesterdayRev}
       - Run Occupancy: ${occupancy}%
@@ -74,12 +75,11 @@ export const generatePdfSummary = async (
       Professional, factual tone. No markdown.
     `;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
-      contents: TokenContextManager.truncate(prompt),
-    });
+    const result = await model.generateContent(TokenContextManager.truncate(prompt));
+    const response = result.response;
+    const text = response.text();
+    return text.trim();
 
-    return response.text.trim();
   } catch (error) {
     console.error("Gemini PDF Error:", error);
     return "AI Executive Summary could not be generated at this time.";
@@ -97,9 +97,9 @@ export const generateDeepAnalysis = async (
     const apiKey = getApiKey();
     if (!apiKey) return "AI Analysis unavailable (No Key).";
 
-    const ai = new GoogleGenAI({ apiKey });
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
 
-    // Prepare dense context
     const eventContext = TokenContextManager.compressEventSummaries(contextData.summaries, 10);
     const velocityContext = contextData.velocity ? TokenContextManager.compressVelocity(contextData.velocity) : 'N/A';
 
@@ -110,7 +110,7 @@ export const generateDeepAnalysis = async (
       - Events Overview: ${eventContext}
       - Sales Velocity: ${velocityContext}
 
-      USER QUERY: "${userQuery}"
+      USER QUERY: \"${userQuery}\"
 
       INSTRUCTIONS:
       1. Analyze the provided data deeply to answer the user's query.
@@ -119,19 +119,12 @@ export const generateDeepAnalysis = async (
       4. Use Markdown for formatting (bullet points, bold text).
       5. Keep the tone professional, insightful, and direct.
     `;
+    
+    const result = await model.generateContent(prompt);
+    const response = result.response;
+    const text = response.text();
+    return text.trim();
 
-    // Using gemini-3-pro-preview with max thinking budget as requested
-    const response = await ai.models.generateContent({
-      model: 'gemini-3-pro-preview',
-      contents: prompt,
-      config: {
-        thinkingConfig: {
-          thinkingBudget: 32768
-        }
-      }
-    });
-
-    return response.text.trim();
   } catch (error) {
     console.error("Gemini Deep Analysis Error:", error);
     return "I encountered an error while analyzing the data. Please try again.";

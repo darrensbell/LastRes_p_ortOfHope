@@ -22,7 +22,6 @@ const ParetoRevenueChart: React.FC<Props> = ({ data }) => {
           <XAxis 
             dataKey="eventName" 
             scale="band" 
-            tick={false} 
             {...CHART_THEME.xAxis}
             label={{ value: 'Events (Sorted by Revenue)', position: 'bottom', fontSize: 11, dy: 10, fill: '#64748b' }}
           />

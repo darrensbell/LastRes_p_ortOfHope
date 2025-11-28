@@ -91,7 +91,6 @@ const ReportRenderer: React.FC<Props> = ({ data }) => {
                    {...CHART_THEME.yAxis}
                 />
                 <Tooltip 
-                   cursor={{ strokeDasharray: '3 3', stroke: '#ffffff30' }} 
                    {...CHART_THEME.tooltip}
                 />
                 <Scatter name="Events" data={chartData} fill="#8884d8">

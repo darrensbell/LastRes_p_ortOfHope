@@ -33,7 +33,6 @@ const EventYieldScatter: React.FC<Props> = ({ data }) => {
             label={{ value: 'Avg Price (£)', angle: -90, position: 'insideLeft', fill: '#64748b', fontSize: 12 }}
           />
           <Tooltip 
-            cursor={{ strokeDasharray: '3 3', stroke: '#ffffff20' }} 
             {...CHART_THEME.tooltip}
             formatter={(value: any, name: any, props: any) => {
               if (name === 'Occupancy') return [`${value}%`, name];

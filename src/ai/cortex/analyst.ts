@@ -1,5 +1,5 @@
 
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 import { CortexPattern } from "./types";
 import { TokenContextManager } from "../contextManager";
 
@@ -17,7 +17,8 @@ export const generateCortexReport = async (patterns: CortexPattern[]): Promise<s
 
     if (patterns.length === 0) return "## Insufficient Data\nThe Cortex has not learned any patterns yet. Please run a Learning Cycle first.";
 
-    const ai = new GoogleGenAI({ apiKey });
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
 
     // 1. Convert complex JSON patterns into a readable summary for the LLM
     const patternContext = patterns.map(p => {
@@ -62,12 +63,10 @@ export const generateCortexReport = async (patterns: CortexPattern[]): Promise<s
       Provide 3 specific, data-backed actions to improve Net Yield by 10% in the next quarter. Focus on pricing adjustments, inventory release timing, or channel management.
     `;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-3-pro-preview', // High reasoning model for synthesis
-      contents: TokenContextManager.truncate(prompt),
-    });
-
-    return response.text.trim();
+    const result = await model.generateContent(TokenContextManager.truncate(prompt));
+    const response = result.response;
+    const text = response.text();
+    return text.trim();
 
   } catch (error: any) {
     console.error("Cortex Analyst Error:", error);

@@ -6,7 +6,7 @@ import { Loader2, WifiOff } from 'lucide-react';
 import MobileNav from './src/components/Layout/MobileNav';
 
 // Fix for environment where react-router-dom types are missing or mismatched
-const { HashRouter, Routes, Route } = RRD as any;
+const { BrowserRouter, Routes, Route } = RRD as any;
 
 // [04] Route-Level Code Splitting
 const HomeRoute = lazy(() => import('./src/pages/home/index'));
@@ -40,7 +40,7 @@ const App: React.FC = () => {
 
   return (
     <ErrorBoundary>
-      <HashRouter>
+      <BrowserRouter>
         <div className={`h-screen w-screen overflow-hidden flex flex-col bg-slate-900 text-slate-200 transition-all duration-500 ${isOffline ? 'grayscale' : ''}`}>
           
           {isOffline && (
@@ -64,7 +64,7 @@ const App: React.FC = () => {
           
           <MobileNav />
         </div>
-      </HashRouter>
+      </BrowserRouter>
     </ErrorBoundary>
   );
 };
