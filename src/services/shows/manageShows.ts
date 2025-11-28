@@ -1,6 +1,5 @@
-
-import { supabase } from '../../supabaseClient/client';
-import { ShowDefinition } from '../../types';
+import { supabase } from "../../supabaseClient/client";
+import { ShowDefinition } from "../../types";
 
 export const saveShow = async (show: Partial<ShowDefinition>) => {
   // Prepare payload
@@ -13,19 +12,19 @@ export const saveShow = async (show: Partial<ShowDefinition>) => {
     revenue_target: show.revenue_target,
     ticket_target: show.ticket_target,
     is_favorite: show.is_favorite,
-    on_sale_date: show.on_sale_date
+    on_sale_date: show.on_sale_date,
   };
 
   // DECISION: UPDATE or INSERT?
   // If we have a valid show_id, we MUST try to UPDATE first.
   // Upsert can sometimes fail with RLS if permissions are split, or if it attempts insert on conflict failure.
-  
-  if (show.show_id && show.show_id.trim() !== '') {
+
+  if (show.show_id && show.show_id.trim() !== "") {
     // --- UPDATE PATH ---
     const { data, error } = await supabase
-      .from('shows')
+      .from("shows")
       .update(payload)
-      .eq('show_id', show.show_id)
+      .eq("show_id", show.show_id)
       .select()
       .single();
 
@@ -35,7 +34,7 @@ export const saveShow = async (show: Partial<ShowDefinition>) => {
     // --- INSERT PATH ---
     // Let Postgres generate the UUID
     const { data, error } = await supabase
-      .from('shows')
+      .from("shows")
       .insert(payload)
       .select()
       .single();
@@ -46,21 +45,20 @@ export const saveShow = async (show: Partial<ShowDefinition>) => {
 };
 
 export const deleteShow = async (showId: string) => {
-  const { error } = await supabase
-    .from('shows')
-    .delete()
-    .eq('show_id', showId);
+  const { error } = await supabase.from("shows").delete().eq("show_id", showId);
 
   if (error) throw error;
 };
 
-export const getEarliestSaleDate = async (eventName: string): Promise<string | null> => {
+export const getEarliestSaleDate = async (
+  eventName: string,
+): Promise<string | null> => {
   try {
     const { data, error } = await supabase
-      .from('sales')
-      .select('transaction_date')
-      .eq('event_name', eventName)
-      .order('transaction_date', { ascending: true })
+      .from("sales")
+      .select("transaction_date")
+      .eq("event_name", eventName)
+      .order("transaction_date", { ascending: true })
       .limit(1)
       .maybeSingle();
 
@@ -68,7 +66,7 @@ export const getEarliestSaleDate = async (eventName: string): Promise<string | n
       console.warn("Error fetching earliest sale:", error);
       return null;
     }
-    
+
     return data?.transaction_date || null;
   } catch (e) {
     console.error(e);

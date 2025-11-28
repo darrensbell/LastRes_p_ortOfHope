@@ -1,4 +1,3 @@
-
 // Matches 'event_summary' VIEW
 export interface EventSummary {
   event_name: string | null;
@@ -52,8 +51,8 @@ export interface MissingShowDefinition {
 // Matches 'show_metadata' Table
 export interface ShowMetadata {
   event_name: string;
-  genre: 'Musical' | 'Play' | 'Comedy' | 'Concert' | 'Family' | 'Other';
-  scale: 'Blockbuster' | 'Standard' | 'Fringe';
+  genre: "Musical" | "Play" | "Comedy" | "Concert" | "Family" | "Other";
+  scale: "Blockbuster" | "Standard" | "Fringe";
   rating: number;
 }
 

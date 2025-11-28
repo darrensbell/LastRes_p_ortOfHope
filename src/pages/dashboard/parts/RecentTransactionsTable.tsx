@@ -1,11 +1,10 @@
-
-import React, { useRef, useState, useEffect } from 'react';
-import * as RRD from 'react-router-dom';
-import { Last7DaysSales } from '../../../types';
-import { formatCurrency } from '../../../utils/currency';
-import { formatDateTime } from '../../../utils/dateUtils';
-import GlassCard from '../../../components/UI/GlassCard';
-import { useVirtual } from '../../../hooks/useVirtual';
+import React, { useRef, useState, useEffect } from "react";
+import * as RRD from "react-router-dom";
+import { Last7DaysSales } from "../../../types";
+import { formatCurrency } from "../../../utils/currency";
+import { formatDateTime } from "../../../utils/dateUtils";
+import GlassCard from "../../../components/UI/GlassCard";
+import { useVirtual } from "../../../hooks/useVirtual";
 
 // Fix for environment where react-router-dom types are missing or mismatched
 const { Link } = RRD as any;
@@ -25,12 +24,12 @@ const RecentTransactionsTable: React.FC<Props> = ({ data }) => {
   }, []);
 
   const ROW_HEIGHT = 52;
-  
+
   const { totalHeight, visibleItems, onScroll } = useVirtual({
     itemsCount: data.length,
     itemHeight: ROW_HEIGHT,
     containerHeight,
-    overscan: 5
+    overscan: 5,
   });
 
   return (
@@ -42,7 +41,7 @@ const RecentTransactionsTable: React.FC<Props> = ({ data }) => {
           {data.length} TXNS
         </span>
       </div>
-      
+
       {/* FIX-010: Sticky Column Headers */}
       <div className="sticky top-0 z-20 bg-slate-900/90 backdrop-blur-sm border-b border-white/5 text-[10px] font-bold text-slate-500 uppercase tracking-wider grid grid-cols-12 px-6 py-3">
         <div className="col-span-5">Event</div>
@@ -52,12 +51,12 @@ const RecentTransactionsTable: React.FC<Props> = ({ data }) => {
       </div>
 
       {/* Virtualized Body */}
-      <div 
+      <div
         ref={containerRef}
-        className="overflow-y-auto flex-1 relative" 
+        className="overflow-y-auto flex-1 relative"
         onScroll={onScroll}
       >
-        <div style={{ height: `${totalHeight}px`, position: 'relative' }}>
+        <div style={{ height: `${totalHeight}px`, position: "relative" }}>
           {visibleItems.map(({ index, offsetTop }) => {
             const item = data[index];
             if (!item) return null;
@@ -70,17 +69,35 @@ const RecentTransactionsTable: React.FC<Props> = ({ data }) => {
               >
                 <div className="col-span-5 truncate pr-4 font-medium text-slate-300">
                   {item.event_name ? (
-                    <Link 
+                    <Link
                       to={`/event/${encodeURIComponent(item.event_name)}`}
                       className="text-indigo-300 group-hover:text-white transition-colors"
                     >
                       {item.event_name}
                     </Link>
-                  ) : 'Unknown'}
+                  ) : (
+                    "Unknown"
+                  )}
                 </div>
                 <div className="col-span-3 text-slate-500 text-xs font-mono">
-                  {item.transaction_completed_date_time ? new Date(item.transaction_completed_date_time).toLocaleDateString(undefined, {day:'numeric', month:'short'}) : '-'}
-                  <span className="ml-2 opacity-50">{item.transaction_completed_date_time ? new Date(item.transaction_completed_date_time).toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'}) : ''}</span>
+                  {item.transaction_completed_date_time
+                    ? new Date(
+                        item.transaction_completed_date_time,
+                      ).toLocaleDateString(undefined, {
+                        day: "numeric",
+                        month: "short",
+                      })
+                    : "-"}
+                  <span className="ml-2 opacity-50">
+                    {item.transaction_completed_date_time
+                      ? new Date(
+                          item.transaction_completed_date_time,
+                        ).toLocaleTimeString(undefined, {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })
+                      : ""}
+                  </span>
                 </div>
                 <div className="col-span-2 text-right text-slate-400 font-mono text-xs">
                   {item.sold_tickets}
@@ -91,11 +108,13 @@ const RecentTransactionsTable: React.FC<Props> = ({ data }) => {
               </div>
             );
           })}
-          
+
           {/* FIX-015: Empty State */}
           {data.length === 0 && (
             <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-500">
-              <p className="text-sm font-medium">No transactions recorded recently.</p>
+              <p className="text-sm font-medium">
+                No transactions recorded recently.
+              </p>
             </div>
           )}
         </div>

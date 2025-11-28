@@ -1,30 +1,35 @@
-
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { CortexPattern } from "./types";
 import { TokenContextManager } from "../contextManager";
 
 const getApiKey = (): string | undefined => {
-  if (typeof process !== 'undefined' && process.env && process.env.API_KEY) {
+  if (typeof process !== "undefined" && process.env && process.env.API_KEY) {
     return process.env.API_KEY;
   }
   return undefined;
 };
 
-export const generateCortexReport = async (patterns: CortexPattern[]): Promise<string> => {
+export const generateCortexReport = async (
+  patterns: CortexPattern[],
+): Promise<string> => {
   try {
     const apiKey = getApiKey();
-    if (!apiKey) return "## Error\nAI capabilities unavailable. API Key missing.";
+    if (!apiKey)
+      return "## Error\nAI capabilities unavailable. API Key missing.";
 
-    if (patterns.length === 0) return "## Insufficient Data\nThe Cortex has not learned any patterns yet. Please run a Learning Cycle first.";
+    if (patterns.length === 0)
+      return "## Insufficient Data\nThe Cortex has not learned any patterns yet. Please run a Learning Cycle first.";
 
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
 
     // 1. Convert complex JSON patterns into a readable summary for the LLM
-    const patternContext = patterns.map(p => {
-      const dataStr = JSON.stringify(p.pattern_data);
-      return `- ${p.pattern_code} (Confidence: ${Math.round(p.confidence_score * 100)}%): ${dataStr}`;
-    }).join('\n');
+    const patternContext = patterns
+      .map((p) => {
+        const dataStr = JSON.stringify(p.pattern_data);
+        return `- ${p.pattern_code} (Confidence: ${Math.round(p.confidence_score * 100)}%): ${dataStr}`;
+      })
+      .join("\n");
 
     // 2. Prompt Engineering: Formal Business Audit
     const prompt = `
@@ -63,11 +68,12 @@ export const generateCortexReport = async (patterns: CortexPattern[]): Promise<s
       Provide 3 specific, data-backed actions to improve Net Yield by 10% in the next quarter. Focus on pricing adjustments, inventory release timing, or channel management.
     `;
 
-    const result = await model.generateContent(TokenContextManager.truncate(prompt));
+    const result = await model.generateContent(
+      TokenContextManager.truncate(prompt),
+    );
     const response = result.response;
     const text = response.text();
     return text.trim();
-
   } catch (error: any) {
     console.error("Cortex Analyst Error:", error);
     return `## Analysis Failed\nAn error occurred while generating the report: ${error.message}`;

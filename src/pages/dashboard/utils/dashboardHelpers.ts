@@ -1,25 +1,26 @@
-
-import { DashboardTimeRange } from '../../../types';
+import { DashboardTimeRange } from "../../../types";
 
 // Returns ISO string (YYYY-MM-DD) for date comparison
 export const getStartDate = (range: DashboardTimeRange): string | undefined => {
-  if (range === 'all') return undefined;
-  
+  if (range === "all") return undefined;
+
   const now = new Date();
-  const days = parseInt(range.replace('d', ''));
+  const days = parseInt(range.replace("d", ""));
   now.setDate(now.getDate() - days);
-  
-  return now.toISOString().split('T')[0];
+
+  return now.toISOString().split("T")[0];
 };
 
-export const getPreviousStartDate = (range: DashboardTimeRange): string | undefined => {
-  if (range === 'all') return undefined;
-  
+export const getPreviousStartDate = (
+  range: DashboardTimeRange,
+): string | undefined => {
+  if (range === "all") return undefined;
+
   const now = new Date();
-  const days = parseInt(range.replace('d', ''));
-  now.setDate(now.getDate() - (days * 2));
-  
-  return now.toISOString().split('T')[0];
+  const days = parseInt(range.replace("d", ""));
+  now.setDate(now.getDate() - days * 2);
+
+  return now.toISOString().split("T")[0];
 };
 
 export const calculateChange = (current: number, previous: number): number => {

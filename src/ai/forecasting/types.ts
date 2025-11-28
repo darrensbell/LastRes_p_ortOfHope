@@ -1,4 +1,3 @@
-
 export interface ForecastPoint {
   date: string;
   actual_daily: number | null; // Revenue £

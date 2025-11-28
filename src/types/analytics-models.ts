@@ -1,10 +1,9 @@
-
-import { 
-  EventSummary, 
-  Last7DaysSales, 
-  SubtotalByDateEvent, 
-  ShowDefinition 
-} from './data-models';
+import {
+  EventSummary,
+  Last7DaysSales,
+  SubtotalByDateEvent,
+  ShowDefinition,
+} from "./data-models";
 
 export interface ShowPerformanceStats {
   show_time: string;
@@ -76,7 +75,7 @@ export interface ParetoMetric {
   cumulativeEventsPercent: number;
 }
 
-export type DashboardTimeRange = '1d' | '7d' | '30d' | '90d' | 'all';
+export type DashboardTimeRange = "1d" | "7d" | "30d" | "90d" | "all";
 
 export interface DashboardData {
   summary: EventSummary[];
@@ -99,7 +98,7 @@ export interface DashboardData {
     globalOccupancy: number;
     occupancySold: number;
     occupancyCapacity: number;
-  }
+  };
 }
 
 export interface EventDetailData {
@@ -116,8 +115,8 @@ export interface EventDetailData {
 }
 
 export enum FetchState {
-  IDLE = 'IDLE',
-  LOADING = 'LOADING',
-  SUCCESS = 'SUCCESS',
-  ERROR = 'ERROR',
+  IDLE = "IDLE",
+  LOADING = "LOADING",
+  SUCCESS = "SUCCESS",
+  ERROR = "ERROR",
 }

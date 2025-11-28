@@ -1,7 +1,6 @@
-
-import React, { useEffect, useState } from 'react';
-import { Activity, Wifi, WifiOff } from 'lucide-react';
-import { getSystemStatus } from '../../services/admin/getSystemStatus';
+import React, { useEffect, useState } from "react";
+import { Activity, Wifi, WifiOff } from "lucide-react";
+import { getSystemStatus } from "../../services/admin/getSystemStatus";
 
 const SystemStatusPill: React.FC = () => {
   const [latency, setLatency] = useState<number | null>(null);
@@ -28,12 +27,16 @@ const SystemStatusPill: React.FC = () => {
   }
 
   const isGood = latency !== null && latency < 200;
-  
+
   return (
     <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-white/5 text-xs font-medium">
       <div className={`relative flex h-2 w-2`}>
-        <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isGood ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
-        <span className={`relative inline-flex rounded-full h-2 w-2 ${isGood ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
+        <span
+          className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isGood ? "bg-emerald-400" : "bg-amber-400"}`}
+        ></span>
+        <span
+          className={`relative inline-flex rounded-full h-2 w-2 ${isGood ? "bg-emerald-500" : "bg-amber-500"}`}
+        ></span>
       </div>
       <span className="text-slate-400">
         System Operational

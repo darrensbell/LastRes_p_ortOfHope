@@ -1,4 +1,3 @@
-
 # MIGRATION PROTOCOL: Preview to Production
 
 **Status:** Ready for Deployment  
@@ -27,6 +26,7 @@ VITE_GEMINI_API_KEY=AIzaSyB8Uz4wTMa_ehDB6VlyRezPxHu80NfoGx8
 The current `index.html` is configured for the preview environment (using CDNs). For production, we must switch to the bundler-ready version.
 
 **Action:**
+
 1.  **ARCHIVE** the existing `index.html`. to index.old.html
 2.  **RENAME** `index.prod.html` to `index.html`.
 
@@ -37,6 +37,7 @@ The current `index.html` is configured for the preview environment (using CDNs).
 Before building, you must update the source code to use production standards.
 
 **A. Enable CSS Build**
+
 1.  Open `src/styles/global.css`.
 2.  **UNCOMMENT** the top 3 lines:
     ```css
@@ -46,11 +47,13 @@ Before building, you must update the source code to use production standards.
     ```
 
 **B. Switch to Browser Router (Optional but Recommended)**
+
 1.  Open `App.tsx`.
 2.  Replace `HashRouter` with `BrowserRouter`.
 3.  Ensure `firebase.json` is present to handle the URL rewrites.
 
 **C. Secure Client Secrets**
+
 1.  Open `src/supabaseClient/client.ts`.
 2.  Replace the hardcoded strings with:
     ```typescript
@@ -65,6 +68,7 @@ Before building, you must update the source code to use production standards.
 Run the following commands in the terminal:
 
 1.  **Install Dependencies:**
+
     ```bash
     npm install
     ```
@@ -73,7 +77,7 @@ Run the following commands in the terminal:
     ```bash
     npm run build
     ```
-    *Success Criteria:* This will create a `dist/` folder containing optimized assets.
+    _Success Criteria:_ This will create a `dist/` folder containing optimized assets.
 
 ---
 
@@ -82,17 +86,20 @@ Run the following commands in the terminal:
 The project is configured to work with single-page app routing via `firebase.json`.
 
 1.  **Login:**
+
     ```bash
     firebase login
     ```
 
 2.  **Initialize:**
+
     ```bash
     firebase init hosting
     ```
-    *   **Public directory:** `dist`
-    *   **Configure as single-page app:** Yes
-    *   **Overwrite index.html:** No (we just built it)
+
+    - **Public directory:** `dist`
+    - **Configure as single-page app:** Yes
+    - **Overwrite index.html:** No (we just built it)
 
 3.  **Deploy:**
     ```bash

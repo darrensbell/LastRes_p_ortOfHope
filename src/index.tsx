@@ -1,8 +1,7 @@
-
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './styles/global.css';
-import App from './App';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./styles/global.css";
+import App from "./App";
 
 // --- CONSOLE NOISE FILTERING ---
 // Recharts generates benign warnings when resizing grid layouts (width=-1).
@@ -11,11 +10,17 @@ const originalWarn = console.warn;
 const originalError = console.error;
 
 const shouldSuppress = (args: any[]) => {
-  const msg = args.map(a => {
-    if (typeof a === 'string') return a;
-    if (a instanceof Error) return a.message;
-    try { return String(a); } catch (e) { return ''; }
-  }).join(' ');
+  const msg = args
+    .map((a) => {
+      if (typeof a === "string") return a;
+      if (a instanceof Error) return a.message;
+      try {
+        return String(a);
+      } catch (e) {
+        return "";
+      }
+    })
+    .join(" ");
 
   return (
     msg.includes("chart should be greater than 0") ||
@@ -37,7 +42,7 @@ console.error = (...args) => {
 };
 // -------------------------------
 
-const rootElement = document.getElementById('root');
+const rootElement = document.getElementById("root");
 if (!rootElement) {
   throw new Error("Could not find root element to mount to");
 }
@@ -46,5 +51,5 @@ const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
     <App />
-  </React.StrictMode>
+  </React.StrictMode>,
 );

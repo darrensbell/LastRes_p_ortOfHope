@@ -1,7 +1,16 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { Database, RefreshCw, XCircle, Server, ShieldCheck } from 'lucide-react';
-import { getSystemStatus, SystemStatus } from '../../services/admin/getSystemStatus';
-import { formatNumber } from '../../utils/currency';
+import React, { useEffect, useState, useCallback } from "react";
+import {
+  Database,
+  RefreshCw,
+  XCircle,
+  Server,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  getSystemStatus,
+  SystemStatus,
+} from "../../services/admin/getSystemStatus";
+import { formatNumber } from "../../utils/currency";
 
 const Footer: React.FC = () => {
   const [status, setStatus] = useState<SystemStatus | null>(null);
@@ -26,12 +35,11 @@ const Footer: React.FC = () => {
   return (
     <footer className="bg-slate-950 border-t border-white/5 py-3 px-6 flex-none z-10">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium">
-        
         {/* Left: Brand / Context */}
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 text-slate-400">
-             <ShieldCheck className="w-4 h-4 text-indigo-500" />
-             <span>Admin System Status</span>
+            <ShieldCheck className="w-4 h-4 text-indigo-500" />
+            <span>Admin System Status</span>
           </div>
           <span className="hidden md:inline text-slate-800">|</span>
           <div className="flex items-center gap-1.5">
@@ -55,29 +63,43 @@ const Footer: React.FC = () => {
 
         {/* Center: Stats */}
         <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2" title="Total rows in Sales table">
+          <div
+            className="flex items-center gap-2"
+            title="Total rows in Sales table"
+          >
             <Database className="w-3.5 h-3.5 text-slate-600" />
-            <span>Records: <strong className="text-slate-300">{status ? formatNumber(status.recordCount) : '-'}</strong></span>
+            <span>
+              Records:{" "}
+              <strong className="text-slate-300">
+                {status ? formatNumber(status.recordCount) : "-"}
+              </strong>
+            </span>
           </div>
           <div className="flex items-center gap-2" title="Round-trip latency">
             <Server className="w-3.5 h-3.5 text-slate-600" />
-            <span>Latency: <strong className="text-slate-300">{status ? `${status.latencyMs}ms` : '-'}</strong></span>
+            <span>
+              Latency:{" "}
+              <strong className="text-slate-300">
+                {status ? `${status.latencyMs}ms` : "-"}
+              </strong>
+            </span>
           </div>
         </div>
 
         {/* Right: Actions */}
         <div className="flex items-center gap-3">
           <span>Last check: {status?.lastChecked.toLocaleTimeString()}</span>
-          <button 
+          <button
             onClick={checkStatus}
             disabled={loading}
             className="p-1.5 hover:bg-white/5 rounded-md text-slate-400 hover:text-white transition-colors disabled:opacity-50"
             title="Refresh Connection Status"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw
+              className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
+            />
           </button>
         </div>
-
       </div>
     </footer>
   );

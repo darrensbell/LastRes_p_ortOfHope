@@ -1,4 +1,3 @@
-
 # TheatreSalesPro V2
 
 A modern, real-time analytics dashboard for theatre production sales, visualizing ticket trends, revenue performance, and capacity utilization.

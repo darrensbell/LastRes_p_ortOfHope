@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 interface UsePrintResult {
   handlePrint: () => void;
@@ -12,15 +12,15 @@ export const usePrint = (documentTitlePrefix: string): UsePrintResult => {
     setPrintError(null);
     try {
       // 1. Check support
-      if (typeof window === 'undefined' || typeof window.print !== 'function') {
-        throw new Error('Printing is not supported by this browser.');
+      if (typeof window === "undefined" || typeof window.print !== "function") {
+        throw new Error("Printing is not supported by this browser.");
       }
 
       // 2. Set title for filename
       const originalTitle = document.title;
-      const timestamp = new Date().toISOString().split('T')[0];
+      const timestamp = new Date().toISOString().split("T")[0];
       // Sanitize filename safe string
-      const safePrefix = documentTitlePrefix.replace(/[^a-z0-9-_]/gi, '_');
+      const safePrefix = documentTitlePrefix.replace(/[^a-z0-9-_]/gi, "_");
       document.title = `${safePrefix}_${timestamp}`;
 
       // 3. Trigger print
@@ -32,10 +32,9 @@ export const usePrint = (documentTitlePrefix: string): UsePrintResult => {
       setTimeout(() => {
         document.title = originalTitle;
       }, 500);
-
     } catch (err: any) {
-      console.error('Print failed:', err);
-      setPrintError(err.message || 'An error occurred while trying to print.');
+      console.error("Print failed:", err);
+      setPrintError(err.message || "An error occurred while trying to print.");
     }
   }, [documentTitlePrefix]);
 

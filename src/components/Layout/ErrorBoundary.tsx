@@ -1,5 +1,5 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
+import React, { Component, ErrorInfo, ReactNode } from "react";
+import { AlertTriangle, RefreshCw } from "lucide-react";
 
 interface Props {
   children?: ReactNode;
@@ -20,7 +20,7 @@ class ErrorBoundary extends Component<Props, State> {
 
   public state: State = {
     hasError: false,
-    error: null
+    error: null,
   };
 
   public static getDerivedStateFromError(error: Error): State {
@@ -43,10 +43,13 @@ class ErrorBoundary extends Component<Props, State> {
             <div className="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-red-500/20">
               <AlertTriangle className="w-8 h-8 text-red-500" />
             </div>
-            
-            <h1 className="text-2xl font-black text-white mb-2">Something went wrong</h1>
+
+            <h1 className="text-2xl font-black text-white mb-2">
+              Something went wrong
+            </h1>
             <p className="text-slate-400 mb-6 text-sm">
-              The application encountered a critical error. We apologize for the inconvenience.
+              The application encountered a critical error. We apologize for the
+              inconvenience.
             </p>
 
             {this.state.error && (

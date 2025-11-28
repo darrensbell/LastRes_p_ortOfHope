@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { Clock, CheckCircle2 } from 'lucide-react';
-import { ImportLog } from '../../../../types';
-import { getImportLogs } from '../../../../services/home/homeService';
+import React, { useEffect, useState } from "react";
+import { Clock, CheckCircle2 } from "lucide-react";
+import { ImportLog } from "../../../../types";
+import { getImportLogs } from "../../../../services/home/homeService";
 
 const RecentActivityList: React.FC = () => {
   const [logs, setLogs] = useState<ImportLog[]>([]);
@@ -18,11 +18,17 @@ const RecentActivityList: React.FC = () => {
         <Clock className="w-3 h-3" /> Recent Activity
       </h4>
       <div className="space-y-2">
-        {logs.map(log => (
-          <div key={log.id} className="flex items-center justify-between p-2 bg-slate-50 rounded-lg border border-slate-100">
+        {logs.map((log) => (
+          <div
+            key={log.id}
+            className="flex items-center justify-between p-2 bg-slate-50 rounded-lg border border-slate-100"
+          >
             <div className="flex items-center gap-2 overflow-hidden">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-              <span className="text-sm text-slate-600 truncate max-w-[180px]" title={log.file_name}>
+              <span
+                className="text-sm text-slate-600 truncate max-w-[180px]"
+                title={log.file_name}
+              >
                 {log.file_name}
               </span>
             </div>

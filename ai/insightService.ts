@@ -1,11 +1,10 @@
-
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { EventSummary, SalesVelocityMetric } from "../src/types";
 import { TokenContextManager } from "./contextManager";
 
 const getApiKey = (): string | undefined => {
   // Rely on the window.process shim provided in index.html for the preview environment
-  if (typeof process !== 'undefined' && process.env && process.env.API_KEY) {
+  if (typeof process !== "undefined" && process.env && process.env.API_KEY) {
     return process.env.API_KEY;
   }
   return "AIzaSyB8Uz4wTMa_ehDB6VlyRezPxHu80NfoGx8";
@@ -14,7 +13,7 @@ const getApiKey = (): string | undefined => {
 export const generateSmartInsight = async (
   totalRevenue: number,
   velocity: SalesVelocityMetric,
-  topEvents: EventSummary[]
+  topEvents: EventSummary[],
 ): Promise<string> => {
   try {
     const apiKey = getApiKey();
@@ -23,9 +22,12 @@ export const generateSmartInsight = async (
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
-    const denseEvents = TokenContextManager.compressEventSummaries(topEvents, 3);
+    const denseEvents = TokenContextManager.compressEventSummaries(
+      topEvents,
+      3,
+    );
     const denseVelocity = TokenContextManager.compressVelocity(velocity);
-    
+
     const prompt = `
       Analyze this theatre performance data:
       - Period Revenue: £${Math.round(totalRevenue)}
@@ -37,11 +39,12 @@ export const generateSmartInsight = async (
       No markdown. No pleasantries.
     `;
 
-    const result = await model.generateContent(TokenContextManager.truncate(prompt));
+    const result = await model.generateContent(
+      TokenContextManager.truncate(prompt),
+    );
     const response = result.response;
     const text = response.text();
     return text.trim();
-
   } catch (error) {
     console.error("Gemini API Error:", error);
     return "Unable to generate AI insights at this moment.";
@@ -52,9 +55,9 @@ export const generatePdfSummary = async (
   eventName: string,
   totalRev: number,
   yesterdayRev: number,
-  occupancy: number
+  occupancy: number,
 ): Promise<string> => {
-   try {
+  try {
     const apiKey = getApiKey();
     if (!apiKey) return "AI Summary unavailable (No Key).";
 
@@ -75,11 +78,12 @@ export const generatePdfSummary = async (
       Professional, factual tone. No markdown.
     `;
 
-    const result = await model.generateContent(TokenContextManager.truncate(prompt));
+    const result = await model.generateContent(
+      TokenContextManager.truncate(prompt),
+    );
     const response = result.response;
     const text = response.text();
     return text.trim();
-
   } catch (error) {
     console.error("Gemini PDF Error:", error);
     return "AI Executive Summary could not be generated at this time.";
@@ -88,10 +92,10 @@ export const generatePdfSummary = async (
 
 export const generateDeepAnalysis = async (
   userQuery: string,
-  contextData: { 
-    summaries: EventSummary[], 
-    velocity?: SalesVelocityMetric 
-  }
+  contextData: {
+    summaries: EventSummary[];
+    velocity?: SalesVelocityMetric;
+  },
 ): Promise<string> => {
   try {
     const apiKey = getApiKey();
@@ -100,8 +104,13 @@ export const generateDeepAnalysis = async (
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
 
-    const eventContext = TokenContextManager.compressEventSummaries(contextData.summaries, 10);
-    const velocityContext = contextData.velocity ? TokenContextManager.compressVelocity(contextData.velocity) : 'N/A';
+    const eventContext = TokenContextManager.compressEventSummaries(
+      contextData.summaries,
+      10,
+    );
+    const velocityContext = contextData.velocity
+      ? TokenContextManager.compressVelocity(contextData.velocity)
+      : "N/A";
 
     const prompt = `
       You are a Senior Theatre Data Analyst.
@@ -119,12 +128,11 @@ export const generateDeepAnalysis = async (
       4. Use Markdown for formatting (bullet points, bold text).
       5. Keep the tone professional, insightful, and direct.
     `;
-    
+
     const result = await model.generateContent(prompt);
     const response = result.response;
     const text = response.text();
     return text.trim();
-
   } catch (error) {
     console.error("Gemini Deep Analysis Error:", error);
     return "I encountered an error while analyzing the data. Please try again.";

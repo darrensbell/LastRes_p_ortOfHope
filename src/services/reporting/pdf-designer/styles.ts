@@ -8,12 +8,12 @@ export const PDF_COLORS = {
   BORDER_LIGHT: [226, 232, 240] as [number, number, number], // Slate-200
   BG_LIGHT: [248, 250, 252] as [number, number, number], // Slate-50
   ALERT_RED: [239, 68, 68] as [number, number, number],
-  ALERT_GREEN: [34, 197, 94] as [number, number, number]
+  ALERT_GREEN: [34, 197, 94] as [number, number, number],
 };
 
 export const PDF_FONTS = {
-  HEADER: 'helvetica',
-  BODY: 'helvetica'
+  HEADER: "helvetica",
+  BODY: "helvetica",
 };
 
 export const LAYOUT = {
@@ -21,5 +21,5 @@ export const LAYOUT = {
   MARGIN_Y: 20,
   CONTENT_WIDTH: 182, // 210 (A4) - 28 (Margins)
   PAGE_HEIGHT: 297,
-  PAGE_WIDTH: 210
+  PAGE_WIDTH: 210,
 };

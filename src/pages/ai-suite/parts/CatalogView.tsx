@@ -1,22 +1,21 @@
-
-import React from 'react';
-import { 
-  Lock, 
-  Sparkles, 
-  TrendingUp, 
-  Users, 
-  Settings, 
-  Activity, 
+import React from "react";
+import {
+  Lock,
+  Sparkles,
+  TrendingUp,
+  Users,
+  Settings,
+  Activity,
   FileSignature,
   Eye,
   BrainCircuit,
-  LineChart
-} from 'lucide-react';
-import Header from '../../../components/Layout/Header';
-import Footer from '../../../components/Layout/Footer';
-import * as RRD from 'react-router-dom';
-import { AIModuleDefinition } from '../../../services/ai/registry';
-import CortexManager from './CortexManager';
+  LineChart,
+} from "lucide-react";
+import Header from "../../../components/Layout/Header";
+import Footer from "../../../components/Layout/Footer";
+import * as RRD from "react-router-dom";
+import { AIModuleDefinition } from "../../../services/ai/registry";
+import CortexManager from "./CortexManager";
 
 // Fix for environment where react-router-dom types are missing or mismatched
 const { Link } = RRD as any;
@@ -30,32 +29,41 @@ interface Props {
 
 const CategoryIcon: React.FC<{ category: string }> = ({ category }) => {
   switch (category) {
-    case 'REVENUE': return <TrendingUp className="w-4 h-4 text-emerald-500" />;
-    case 'AUDIENCE': return <Users className="w-4 h-4 text-purple-500" />;
-    case 'OPERATIONS': return <Settings className="w-4 h-4 text-slate-500" />;
-    case 'STRATEGY': return <Activity className="w-4 h-4 text-blue-500" />;
-    default: return <Sparkles className="w-4 h-4 text-gray-400" />;
+    case "REVENUE":
+      return <TrendingUp className="w-4 h-4 text-emerald-500" />;
+    case "AUDIENCE":
+      return <Users className="w-4 h-4 text-purple-500" />;
+    case "OPERATIONS":
+      return <Settings className="w-4 h-4 text-slate-500" />;
+    case "STRATEGY":
+      return <Activity className="w-4 h-4 text-blue-500" />;
+    default:
+      return <Sparkles className="w-4 h-4 text-gray-400" />;
   }
 };
 
-const CatalogView: React.FC<Props> = ({ modules, onAuthorize, onView, onOpenAnalysis }) => {
-  const [filter, setFilter] = React.useState('ALL');
+const CatalogView: React.FC<Props> = ({
+  modules,
+  onAuthorize,
+  onView,
+  onOpenAnalysis,
+}) => {
+  const [filter, setFilter] = React.useState("ALL");
 
-  const filteredModules = filter === 'ALL' 
-    ? modules 
-    : modules.filter(m => m.category === filter);
+  const filteredModules =
+    filter === "ALL" ? modules : modules.filter((m) => m.category === filter);
 
   const HeaderContent = (
     <div className="flex items-center gap-4">
       <div className="flex bg-slate-800/50 p-1 rounded-lg">
-        {['ALL', 'REVENUE', 'AUDIENCE', 'STRATEGY', 'OPERATIONS'].map(cat => (
+        {["ALL", "REVENUE", "AUDIENCE", "STRATEGY", "OPERATIONS"].map((cat) => (
           <button
             key={cat}
             onClick={() => setFilter(cat)}
             className={`px-4 py-1.5 text-xs font-bold rounded-md transition-all ${
-              filter === cat 
-                ? 'bg-indigo-600 text-white shadow-sm' 
-                : 'text-slate-500 hover:text-white hover:bg-slate-700'
+              filter === cat
+                ? "bg-indigo-600 text-white shadow-sm"
+                : "text-slate-500 hover:text-white hover:bg-slate-700"
             }`}
           >
             {cat}
@@ -67,14 +75,14 @@ const CatalogView: React.FC<Props> = ({ modules, onAuthorize, onView, onOpenAnal
 
   const RightActions = (
     <div className="flex items-center gap-3">
-      <Link 
+      <Link
         to="/ai-forecasting"
         className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold rounded-lg transition-colors"
       >
         <LineChart className="w-4 h-4 text-pink-500" />
         Forecasting Tool
       </Link>
-      <button 
+      <button
         onClick={onOpenAnalysis}
         className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold rounded-lg transition-all group"
       >
@@ -87,7 +95,7 @@ const CatalogView: React.FC<Props> = ({ modules, onAuthorize, onView, onOpenAnal
   return (
     <div className="h-full flex flex-col bg-slate-900 font-sans">
       <Header centerContent={HeaderContent} rightActions={RightActions} />
-      
+
       <main className="flex-1 overflow-y-auto scroll-smooth">
         {/* Hero Section */}
         <div className="bg-slate-800/20 py-12 px-6 border-b border-white/5">
@@ -100,18 +108,19 @@ const CatalogView: React.FC<Props> = ({ modules, onAuthorize, onView, onOpenAnal
               AI Data Suite: Executive Console
             </h1>
             <p className="text-base text-slate-400 max-w-2xl mx-auto leading-relaxed mb-8">
-              Authorize specific intelligence modules below. Once active, view the underlying report and real-time data analysis.
+              Authorize specific intelligence modules below. Once active, view
+              the underlying report and real-time data analysis.
             </p>
-            
+
             <div className="flex justify-center gap-4">
-              <Link 
+              <Link
                 to="/ai-forecasting"
                 className="flex items-center gap-3 px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white font-bold text-lg rounded-xl transition-all hover:scale-105"
               >
                 <LineChart className="w-6 h-6 text-pink-500" />
                 <span>Open Forecaster</span>
               </Link>
-              <button 
+              <button
                 onClick={onOpenAnalysis}
                 className="flex items-center gap-3 px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-lg rounded-xl shadow-lg transition-all hover:scale-105 group"
               >
@@ -129,17 +138,14 @@ const CatalogView: React.FC<Props> = ({ modules, onAuthorize, onView, onOpenAnal
           {/* Catalog Grid */}
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredModules.map((module) => {
-              const isProposed = module.status === 'PROPOSED';
-              const isActive = module.status === 'ACTIVE';
-              
+              const isProposed = module.status === "PROPOSED";
+              const isActive = module.status === "ACTIVE";
+
               return (
-                <div 
+                <div
                   key={module.code}
                   className={`relative group bg-white/[0.02] rounded-xl transition-all duration-300 flex flex-col
-                    ${isActive
-                      ? 'bg-slate-800/50' 
-                      : 'hover:bg-slate-800/30'
-                    }
+                    ${isActive ? "bg-slate-800/50" : "hover:bg-slate-800/30"}
                   `}
                 >
                   {/* Header Badge */}
@@ -148,11 +154,17 @@ const CatalogView: React.FC<Props> = ({ modules, onAuthorize, onView, onOpenAnal
                       <CategoryIcon category={module.category} />
                       <span>{module.category}</span>
                     </div>
-                    <div className={`text-[10px] font-mono px-2 py-0.5 rounded
-                       ${module.complexity === 'HIGH' ? 'text-red-400 bg-red-500/10' : 
-                         module.complexity === 'MED' ? 'text-amber-400 bg-amber-500/10' : 
-                         'text-emerald-400 bg-emerald-500/10'}
-                    `}>
+                    <div
+                      className={`text-[10px] font-mono px-2 py-0.5 rounded
+                       ${
+                         module.complexity === "HIGH"
+                           ? "text-red-400 bg-red-500/10"
+                           : module.complexity === "MED"
+                             ? "text-amber-400 bg-amber-500/10"
+                             : "text-emerald-400 bg-emerald-500/10"
+                       }
+                    `}
+                    >
                       {module.complexity}
                     </div>
                   </div>
@@ -170,10 +182,12 @@ const CatalogView: React.FC<Props> = ({ modules, onAuthorize, onView, onOpenAnal
                   {/* Status Footer */}
                   <div className="px-6 py-6 mt-auto">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] text-slate-600">{module.code}</span>
-                      
+                      <span className="font-mono text-[10px] text-slate-600">
+                        {module.code}
+                      </span>
+
                       {isProposed ? (
-                        <button 
+                        <button
                           onClick={() => onAuthorize(module.code)}
                           className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all cursor-pointer"
                         >
@@ -181,7 +195,7 @@ const CatalogView: React.FC<Props> = ({ modules, onAuthorize, onView, onOpenAnal
                           APPROVE
                         </button>
                       ) : isActive ? (
-                        <button 
+                        <button
                           onClick={() => onView(module.code)}
                           className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all cursor-pointer animate-in fade-in"
                         >
@@ -202,7 +216,7 @@ const CatalogView: React.FC<Props> = ({ modules, onAuthorize, onView, onOpenAnal
           </div>
         </div>
       </main>
-      
+
       <Footer />
     </div>
   );

@@ -1,5 +1,4 @@
-
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 
 interface Props {
   value: number;
@@ -7,7 +6,11 @@ interface Props {
   duration?: number;
 }
 
-const AnimatedCounter: React.FC<Props> = ({ value, formatter = (v) => v.toString(), duration = 1000 }) => {
+const AnimatedCounter: React.FC<Props> = ({
+  value,
+  formatter = (v) => v.toString(),
+  duration = 1000,
+}) => {
   const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
@@ -18,10 +21,10 @@ const AnimatedCounter: React.FC<Props> = ({ value, formatter = (v) => v.toString
     const step = (timestamp: number) => {
       if (!startTimestamp) startTimestamp = timestamp;
       const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      
+
       // Ease out quart
       const easeProgress = 1 - Math.pow(1 - progress, 4);
-      
+
       const current = startValue + (endValue - startValue) * easeProgress;
       setDisplayValue(current);
 

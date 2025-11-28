@@ -1,9 +1,8 @@
-
-import React, { useEffect, useState, useCallback } from 'react';
-import ShowsView from './parts/ShowsView';
-import { getAllShows } from '../../services/shows/getShows';
-import { saveShow, deleteShow } from '../../services/shows/manageShows';
-import { ShowDefinition } from '../../types';
+import React, { useEffect, useState, useCallback } from "react";
+import ShowsView from "./parts/ShowsView";
+import { getAllShows } from "../../services/shows/getShows";
+import { saveShow, deleteShow } from "../../services/shows/manageShows";
+import { ShowDefinition } from "../../types";
 
 const ShowsController: React.FC = () => {
   const [shows, setShows] = useState<ShowDefinition[]>([]);
@@ -38,9 +37,9 @@ const ShowsController: React.FC = () => {
   };
 
   return (
-    <ShowsView 
-      shows={shows} 
-      loading={loading} 
+    <ShowsView
+      shows={shows}
+      loading={loading}
       error={error}
       onRefresh={loadShows}
       onSave={handleSave}

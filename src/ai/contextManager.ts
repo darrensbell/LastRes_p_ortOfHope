@@ -1,4 +1,3 @@
-
 import { EventSummary, SalesVelocityMetric } from "../types";
 import { LifecycleBucket } from "../services/analytics/lifecycle";
 
@@ -15,17 +14,23 @@ export class TokenContextManager {
    * Compresses event summaries into a dense, token-efficient string format.
    * Format: "Name: £Val (Occ%) | ..."
    */
-  static compressEventSummaries(events: EventSummary[], limit: number = 5): string {
+  static compressEventSummaries(
+    events: EventSummary[],
+    limit: number = 5,
+  ): string {
     if (!events || events.length === 0) return "No events.";
 
     // Sort by revenue desc
-    const sorted = [...events].sort((a, b) => (Number(b.total_gross_value) || 0) - (Number(a.total_gross_value) || 0));
-    
+    const sorted = [...events].sort(
+      (a, b) =>
+        (Number(b.total_gross_value) || 0) - (Number(a.total_gross_value) || 0),
+    );
+
     // Take top N
     const topN = sorted.slice(0, limit);
-    
-    const denseLines = topN.map(e => {
-      const name = e.event_name?.substring(0, 20) || 'Unknown'; // Truncate long names
+
+    const denseLines = topN.map((e) => {
+      const name = e.event_name?.substring(0, 20) || "Unknown"; // Truncate long names
       const rev = Math.round(Number(e.total_gross_value) || 0);
       return `${name}:£${rev}`;
     });
@@ -46,10 +51,13 @@ export class TokenContextManager {
    */
   static compressLifecycle(buckets: LifecycleBucket[]): string {
     if (!buckets || buckets.length === 0) return "No lifecycle data.";
-    
+
     return buckets
-      .filter(b => b.revenue > 0) // Only show active buckets to save tokens
-      .map(b => `${b.label.split('(')[0].trim()}:£${Math.round(b.revenue/1000)}k`)
+      .filter((b) => b.revenue > 0) // Only show active buckets to save tokens
+      .map(
+        (b) =>
+          `${b.label.split("(")[0].trim()}:£${Math.round(b.revenue / 1000)}k`,
+      )
       .join(" | ");
   }
 

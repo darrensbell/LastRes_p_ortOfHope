@@ -1,5 +1,5 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { AlertTriangle } from 'lucide-react';
+import React, { Component, ErrorInfo, ReactNode } from "react";
+import { AlertTriangle } from "lucide-react";
 
 interface Props {
   children?: ReactNode;
@@ -20,7 +20,7 @@ class WidgetErrorBoundary extends Component<Props, State> {
   }
 
   public state: State = {
-    hasError: false
+    hasError: false,
   };
 
   public static getDerivedStateFromError(_: Error): State {
@@ -38,7 +38,7 @@ class WidgetErrorBoundary extends Component<Props, State> {
           <AlertTriangle className="w-8 h-8 text-red-500 mb-2" />
           <p className="text-red-400 font-bold text-sm">Widget Error</p>
           <p className="text-xs text-red-400/70 text-center mt-1">
-            {this.props.widgetName || 'Component'} could not be loaded.
+            {this.props.widgetName || "Component"} could not be loaded.
           </p>
         </div>
       );

@@ -1,18 +1,17 @@
-
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export const useTypewriter = (text: string | null, speed: number = 20) => {
-  const [displayedText, setDisplayedText] = useState('');
+  const [displayedText, setDisplayedText] = useState("");
 
   useEffect(() => {
     if (!text) {
-      setDisplayedText('');
+      setDisplayedText("");
       return;
     }
 
     let i = 0;
-    setDisplayedText('');
-    
+    setDisplayedText("");
+
     const timer = setInterval(() => {
       if (i < text.length) {
         setDisplayedText((prev) => prev + text.charAt(i));

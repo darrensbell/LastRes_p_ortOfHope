@@ -1,3 +1,2 @@
-
-export * from './data-models';
-export * from './analytics-models';
+export * from "./data-models";
+export * from "./analytics-models";

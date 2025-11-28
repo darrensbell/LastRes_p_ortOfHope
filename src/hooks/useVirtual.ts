@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from "react";
 
 interface UseVirtualOptions {
   itemsCount: number;
@@ -7,11 +7,11 @@ interface UseVirtualOptions {
   overscan?: number;
 }
 
-export const useVirtual = ({ 
-  itemsCount, 
-  itemHeight, 
-  containerHeight, 
-  overscan = 3 
+export const useVirtual = ({
+  itemsCount,
+  itemHeight,
+  containerHeight,
+  overscan = 3,
 }: UseVirtualOptions) => {
   const [scrollTop, setScrollTop] = useState(0);
 
@@ -21,7 +21,7 @@ export const useVirtual = ({
   const startIndex = Math.max(0, Math.floor(scrollTop / itemHeight) - overscan);
   const endIndex = Math.min(
     itemsCount,
-    Math.ceil((scrollTop + containerHeight) / itemHeight) + overscan
+    Math.ceil((scrollTop + containerHeight) / itemHeight) + overscan,
   );
 
   const visibleItems = useMemo(() => {
@@ -29,7 +29,7 @@ export const useVirtual = ({
     for (let i = startIndex; i < endIndex; i++) {
       items.push({
         index: i,
-        offsetTop: i * itemHeight
+        offsetTop: i * itemHeight,
       });
     }
     return items;
@@ -42,6 +42,6 @@ export const useVirtual = ({
   return {
     totalHeight,
     visibleItems,
-    onScroll
+    onScroll,
   };
 };

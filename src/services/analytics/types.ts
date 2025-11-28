@@ -1,15 +1,14 @@
-
-import { 
-  ViewChannelSummary, 
-  ViewHourlySales, 
-  ViewPriceBandSummary, 
+import {
+  ViewChannelSummary,
+  ViewHourlySales,
+  ViewPriceBandSummary,
   ViewLeadTimeStats,
   ViewDayOfWeekStats,
   ViewShowTimeStats,
   ViewBasketSizeStats,
   ViewDailySalesStats,
   ViewEventCapacityStats,
-  ViewLifecyclePerformance
+  ViewLifecyclePerformance,
 } from "../../types";
 
 export interface ReportPayload {
@@ -18,14 +17,14 @@ export interface ReportPayload {
   metricLabel: string;
   summary: string;
   chartData: any[];
-  chartType: 'BAR' | 'LINE' | 'PIE' | 'SCATTER' | 'HEATMAP' | 'TABLE';
+  chartType: "BAR" | "LINE" | "PIE" | "SCATTER" | "HEATMAP" | "TABLE";
   columns?: string[]; // For Table type
 }
 
 export interface AnalyticsData {
   // Removed raw sales to enforce efficient view usage
   summaries: any[];
-  
+
   // New Optimized Views
   priceBands: ViewPriceBandSummary[];
   channels: ViewChannelSummary[];

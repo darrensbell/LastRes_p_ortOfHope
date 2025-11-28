@@ -1,5 +1,5 @@
 // This component has been deprecated.
-import React from 'react';
+import React from "react";
 
 const SolarSystem = (props: any) => null;
 

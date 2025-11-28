@@ -1,5 +1,4 @@
-
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 // [14] Search Input Debouncing
 export function useDebounce<T>(value: T, delay: number): T {

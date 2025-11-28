@@ -1,8 +1,8 @@
-import React from 'react';
-import SalesTrendChart from './SalesTrendChart';
-import SalesVelocityGauge from './SalesVelocityGauge';
-import LastWeekPerformanceTable from './LastWeekPerformanceTable';
-import { SubtotalByDateEvent, SalesVelocityMetric } from '../../../types';
+import React from "react";
+import SalesTrendChart from "./SalesTrendChart";
+import SalesVelocityGauge from "./SalesVelocityGauge";
+import LastWeekPerformanceTable from "./LastWeekPerformanceTable";
+import { SubtotalByDateEvent, SalesVelocityMetric } from "../../../types";
 
 interface TrendProps {
   trends: SubtotalByDateEvent[];

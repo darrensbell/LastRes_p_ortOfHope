@@ -1,13 +1,12 @@
-
-import { supabase } from '../../supabaseClient/client';
-import { TrainingRow, LearningResult, CortexPattern } from './types';
+import { supabase } from "../../supabaseClient/client";
+import { TrainingRow, LearningResult, CortexPattern } from "./types";
 
 // Import Categories
-import * as Temporal from './modules/temporal';
-import * as Revenue from './modules/revenue';
-import * as Lifecycle from './modules/lifecycle';
-import * as Audience from './modules/audience';
-import * as Strategic from './modules/strategic';
+import * as Temporal from "./modules/temporal";
+import * as Revenue from "./modules/revenue";
+import * as Lifecycle from "./modules/lifecycle";
+import * as Audience from "./modules/audience";
+import * as Strategic from "./modules/strategic";
 
 // Master list of all 30 modules
 const MODULES = {
@@ -15,17 +14,16 @@ const MODULES = {
   ...Revenue,
   ...Lifecycle,
   ...Audience,
-  ...Strategic
+  ...Strategic,
 };
 
 export class CortexEngine {
-  
   // Fetch existing patterns from DB without re-running learning
   static async getSavedPatterns(): Promise<CortexPattern[]> {
     const { data, error } = await supabase
-      .from('cortex_patterns')
-      .select('*')
-      .order('pattern_code', { ascending: true });
+      .from("cortex_patterns")
+      .select("*")
+      .order("pattern_code", { ascending: true });
 
     if (error) {
       console.error("Failed to load Cortex patterns:", error);
@@ -35,23 +33,26 @@ export class CortexEngine {
   }
 
   // REVISED: Recursive fetching to load ALL data, strictly in chunks of 500
-  static async fetchAllTrainingData(eventName?: string, onProgress?: (count: number) => void): Promise<TrainingRow[]> {
+  static async fetchAllTrainingData(
+    eventName?: string,
+    onProgress?: (count: number) => void,
+  ): Promise<TrainingRow[]> {
     let allRows: TrainingRow[] = [];
     let page = 0;
     const BATCH_SIZE = 500; // STRICT BATCH SIZE as requested
     let hasMore = true;
 
     // Safety brake to prevent browser crash if > 100k rows (configurable)
-    const MAX_SAFE_ROWS = 100000; 
+    const MAX_SAFE_ROWS = 100000;
 
     while (hasMore) {
       let query = supabase
-        .from('view_cortex_training_feed')
-        .select('*')
+        .from("view_cortex_training_feed")
+        .select("*")
         .range(page * BATCH_SIZE, (page + 1) * BATCH_SIZE - 1);
 
       if (eventName) {
-        query = query.eq('event_name', eventName);
+        query = query.eq("event_name", eventName);
       }
 
       const { data, error } = await query;
@@ -62,12 +63,12 @@ export class CortexEngine {
       }
 
       if (data && data.length > 0) {
-        allRows = [...allRows, ...data as TrainingRow[]];
-        
+        allRows = [...allRows, ...(data as TrainingRow[])];
+
         if (onProgress) onProgress(allRows.length);
-        
+
         // Yield to main thread to prevent UI freeze during heavy data lifting
-        await new Promise(resolve => setTimeout(resolve, 10));
+        await new Promise((resolve) => setTimeout(resolve, 10));
 
         if (data.length < BATCH_SIZE || allRows.length >= MAX_SAFE_ROWS) {
           hasMore = false;
@@ -82,21 +83,29 @@ export class CortexEngine {
     return allRows;
   }
 
-  static async runLearningCycle(eventName?: string, onProgress?: (msg: string, count?: number) => void): Promise<LearningResult[]> {
+  static async runLearningCycle(
+    eventName?: string,
+    onProgress?: (msg: string, count?: number) => void,
+  ): Promise<LearningResult[]> {
     if (onProgress) onProgress("Initializing Deep-Scan Memory Banks...", 0);
-    
+
     // 1. Fetch Full Dataset
     const data = await this.fetchAllTrainingData(eventName, (count) => {
-       if (onProgress) onProgress(`Ingesting Data: ${count.toLocaleString()} rows`, count);
+      if (onProgress)
+        onProgress(`Ingesting Data: ${count.toLocaleString()} rows`, count);
     });
-    
+
     if (!data || data.length === 0) {
-        console.warn("No training data available for Cortex.");
-        if (onProgress) onProgress("No data found. Learning aborted.", 0);
-        return [];
+      console.warn("No training data available for Cortex.");
+      if (onProgress) onProgress("No data found. Learning aborted.", 0);
+      return [];
     }
 
-    if (onProgress) onProgress(`Processing ${data.length.toLocaleString()} records across 30 neural pathways...`, data.length);
+    if (onProgress)
+      onProgress(
+        `Processing ${data.length.toLocaleString()} records across 30 neural pathways...`,
+        data.length,
+      );
 
     const results: LearningResult[] = [];
 
@@ -106,21 +115,24 @@ export class CortexEngine {
     for (const [funcName, learnFunc] of Object.entries(MODULES)) {
       try {
         const pattern = learnFunc(data);
-        
+
         // Scope override if event specific
         if (eventName) {
-           pattern.scope = `EVENT:${eventName}`;
+          pattern.scope = `EVENT:${eventName}`;
         }
 
         // Save to Memory
-        const { error } = await supabase.from('cortex_patterns').upsert({
-          scope: pattern.scope,
-          pattern_code: pattern.pattern_code,
-          pattern_data: pattern.pattern_data,
-          sample_size: pattern.sample_size,
-          confidence_score: pattern.confidence_score,
-          last_updated: new Date().toISOString()
-        }, { onConflict: 'scope, pattern_code' });
+        const { error } = await supabase.from("cortex_patterns").upsert(
+          {
+            scope: pattern.scope,
+            pattern_code: pattern.pattern_code,
+            pattern_data: pattern.pattern_data,
+            sample_size: pattern.sample_size,
+            confidence_score: pattern.confidence_score,
+            last_updated: new Date().toISOString(),
+          },
+          { onConflict: "scope, pattern_code" },
+        );
 
         if (error) throw error;
 
@@ -128,20 +140,20 @@ export class CortexEngine {
           code: pattern.pattern_code,
           success: true,
           message: `Learned from ${pattern.sample_size} records.`,
-          pattern
+          pattern,
         });
-
       } catch (err: any) {
         console.error(`Cortex Module Failed: ${funcName}`, err);
         results.push({
           code: funcName,
           success: false,
-          message: err.message
+          message: err.message,
         });
       }
     }
 
-    if (onProgress) onProgress("Memory Updated. Learning Complete.", data.length);
+    if (onProgress)
+      onProgress("Memory Updated. Learning Complete.", data.length);
     return results;
   }
 }

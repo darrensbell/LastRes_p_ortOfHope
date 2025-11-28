@@ -1,16 +1,19 @@
-
-import React, { useState } from 'react';
-import Header from '../../../components/Layout/Header';
-import Footer from '../../../components/Layout/Footer';
-import ShowModal from '../modals/ShowModal';
-import { ShowDefinition } from '../../../types';
-import { unarchiveEvent } from '../../../services/shows/archiveService';
-import { useDebounce } from '../../../hooks/useDebounce';
+import React, { useState } from "react";
+import Header from "../../../components/Layout/Header";
+import Footer from "../../../components/Layout/Footer";
+import ShowModal from "../modals/ShowModal";
+import { ShowDefinition } from "../../../types";
+import { unarchiveEvent } from "../../../services/shows/archiveService";
+import { useDebounce } from "../../../hooks/useDebounce";
 
 // Imported Sub-components
-import ShowsHeaderControls from './ShowsHeaderControls';
-import { SuccessBanner, SaveErrorModal, PageErrorBanner } from './ShowsStateDisplays';
-import ShowsTable from './ShowsTable';
+import ShowsHeaderControls from "./ShowsHeaderControls";
+import {
+  SuccessBanner,
+  SaveErrorModal,
+  PageErrorBanner,
+} from "./ShowsStateDisplays";
+import ShowsTable from "./ShowsTable";
 
 interface Props {
   shows: ShowDefinition[];
@@ -21,8 +24,15 @@ interface Props {
   onDelete: (showId: string) => Promise<void>;
 }
 
-const ShowsView: React.FC<Props> = ({ shows, loading, error, onRefresh, onSave, onDelete }) => {
-  const [searchTerm, setSearchTerm] = useState('');
+const ShowsView: React.FC<Props> = ({
+  shows,
+  loading,
+  error,
+  onRefresh,
+  onSave,
+  onDelete,
+}) => {
+  const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearch = useDebounce(searchTerm, 300);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -34,10 +44,11 @@ const ShowsView: React.FC<Props> = ({ shows, loading, error, onRefresh, onSave, 
 
   // Filter Logic
   const filteredShows = shows
-    .filter(s => !!s.is_archived === showArchived) 
-    .filter(s => 
-       s.event_name.toLowerCase().includes(debouncedSearch.toLowerCase()) || 
-       s.venue_name.toLowerCase().includes(debouncedSearch.toLowerCase())
+    .filter((s) => !!s.is_archived === showArchived)
+    .filter(
+      (s) =>
+        s.event_name.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+        s.venue_name.toLowerCase().includes(debouncedSearch.toLowerCase()),
     );
 
   // Actions
@@ -68,12 +79,14 @@ const ShowsView: React.FC<Props> = ({ shows, loading, error, onRefresh, onSave, 
       showSuccess("Show saved successfully");
     } catch (error: any) {
       console.error(error);
-      if (error?.code === '23505') {
-        setSaveError("Update blocked by RLS. Please run the SQL Policy for 'UPDATE' on 'shows'.");
-      } else if (error?.code === '42501') {
+      if (error?.code === "23505") {
+        setSaveError(
+          "Update blocked by RLS. Please run the SQL Policy for 'UPDATE' on 'shows'.",
+        );
+      } else if (error?.code === "42501") {
         setSaveError("Permission denied. RLS is blocking this action.");
       } else {
-        setSaveError(error.message || 'Failed to save show.');
+        setSaveError(error.message || "Failed to save show.");
       }
     } finally {
       setIsSaving(false);
@@ -81,14 +94,18 @@ const ShowsView: React.FC<Props> = ({ shows, loading, error, onRefresh, onSave, 
   };
 
   const handleDeleteWrapper = async (showId: string, name: string) => {
-    if (window.confirm(`Are you sure you want to delete "${name}"? This cannot be undone.`)) {
+    if (
+      window.confirm(
+        `Are you sure you want to delete "${name}"? This cannot be undone.`,
+      )
+    ) {
       try {
         await onDelete(showId);
         onRefresh();
         showSuccess("Show deleted successfully");
       } catch (error: any) {
         console.error(error);
-        alert(`Failed to delete show: ${error.message || 'Unknown error'}`);
+        alert(`Failed to delete show: ${error.message || "Unknown error"}`);
       }
     }
   };
@@ -115,55 +132,65 @@ const ShowsView: React.FC<Props> = ({ shows, loading, error, onRefresh, onSave, 
           onSearchChange: setSearchTerm,
           showArchived,
           onToggleArchived: () => setShowArchived(!showArchived),
-          onAddNew: handleAddNew
+          onAddNew: handleAddNew,
         });
-        return <Header centerContent={CenterContent} rightActions={RightActions} />;
+        return (
+          <Header centerContent={CenterContent} rightActions={RightActions} />
+        );
       })()}
-      
+
       <SuccessBanner msg={successMsg} />
-      
-      <SaveErrorModal 
-        error={saveError} 
-        isOpen={isModalOpen} 
-        onClose={() => setSaveError(null)} 
+
+      <SaveErrorModal
+        error={saveError}
+        isOpen={isModalOpen}
+        onClose={() => setSaveError(null)}
       />
 
       <main className="flex-1 overflow-y-auto p-6">
         <div className="max-w-[1600px] mx-auto">
-          
           <div className="mb-6 flex justify-between items-end">
-             <div>
-                <h1 className="text-2xl font-black text-white tracking-tight">Show Management</h1>
-                <p className="text-slate-400 mt-1">
-                   {showArchived ? 'Viewing archived productions.' : 'Configure active events, venues, and performance targets.'}
-                </p>
-             </div>
+            <div>
+              <h1 className="text-2xl font-black text-white tracking-tight">
+                Show Management
+              </h1>
+              <p className="text-slate-400 mt-1">
+                {showArchived
+                  ? "Viewing archived productions."
+                  : "Configure active events, venues, and performance targets."}
+              </p>
+            </div>
           </div>
 
           <PageErrorBanner error={error || null} />
 
           {loading ? (
-             <div className="text-center py-20 text-slate-500 animate-pulse">Loading show registry...</div>
+            <div className="text-center py-20 text-slate-500 animate-pulse">
+              Loading show registry...
+            </div>
           ) : (
-             <ShowsTable 
-               shows={filteredShows} 
-               error={error}
-               onUnarchive={handleUnarchive}
-               onEdit={handleEdit}
-               onDelete={handleDeleteWrapper}
-             />
+            <ShowsTable
+              shows={filteredShows}
+              error={error}
+              onUnarchive={handleUnarchive}
+              onEdit={handleEdit}
+              onDelete={handleDeleteWrapper}
+            />
           )}
         </div>
       </main>
 
       <Footer />
 
-      <ShowModal 
-         isOpen={isModalOpen} 
-         onClose={() => { setIsModalOpen(false); setSaveError(null); }}
-         showToEdit={editingShow}
-         onSave={handleSaveWrapper}
-         isSaving={isSaving}
+      <ShowModal
+        isOpen={isModalOpen}
+        onClose={() => {
+          setIsModalOpen(false);
+          setSaveError(null);
+        }}
+        showToEdit={editingShow}
+        onSave={handleSaveWrapper}
+        isSaving={isSaving}
       />
     </div>
   );

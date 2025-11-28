@@ -1,4 +1,3 @@
-
 interface CacheEntry<T> {
   data: T;
   timestamp: number;
@@ -9,7 +8,7 @@ const cacheStorage = new Map<string, CacheEntry<any>>();
 const pendingRequests = new Map<string, Promise<any>>();
 
 // Default TTL: 5 minutes
-const DEFAULT_TTL = 5 * 60 * 1000; 
+const DEFAULT_TTL = 5 * 60 * 1000;
 
 export const requestCache = {
   get: <T>(key: string): T | null => {
@@ -22,7 +21,7 @@ export const requestCache = {
     cacheStorage.set(key, {
       data,
       timestamp: Date.now(),
-      expiry: Date.now() + ttl
+      expiry: Date.now() + ttl,
     });
   },
 
@@ -33,16 +32,16 @@ export const requestCache = {
 
   /**
    * [05] Request Deduplication & [06] Stale-While-Revalidate
-   * 
+   *
    * @param key Unique cache key
    * @param fetcher Async function to fetch data
    * @param ttl Time to live in ms
    * @returns Promise<T>
    */
   wrap: async <T>(
-    key: string, 
-    fetcher: () => Promise<T>, 
-    ttl: number = DEFAULT_TTL
+    key: string,
+    fetcher: () => Promise<T>,
+    ttl: number = DEFAULT_TTL,
   ): Promise<T> => {
     const cached = cacheStorage.get(key);
     const now = Date.now();
@@ -58,16 +57,18 @@ export const requestCache = {
     }
 
     // 3. Prepare Fetch Operation
-    const fetchPromise = fetcher().then((data) => {
-      requestCache.set(key, data, ttl);
-      pendingRequests.delete(key);
-      return data;
-    }).catch((err) => {
-      pendingRequests.delete(key);
-      throw err;
-    });
+    const fetchPromise = fetcher()
+      .then((data) => {
+        requestCache.set(key, data, ttl);
+        pendingRequests.delete(key);
+        return data;
+      })
+      .catch((err) => {
+        pendingRequests.delete(key);
+        throw err;
+      });
 
-    // 4. SWR: If we have stale data (expired), return it immediately 
+    // 4. SWR: If we have stale data (expired), return it immediately
     // while the fetchPromise runs in the background to update the cache.
     // The UI gets the stale data now. The NEXT read will be fresh.
     if (cached) {
@@ -79,5 +80,5 @@ export const requestCache = {
     // 5. No cache: Return the fetch promise (Wait for network)
     pendingRequests.set(key, fetchPromise);
     return fetchPromise;
-  }
+  },
 };

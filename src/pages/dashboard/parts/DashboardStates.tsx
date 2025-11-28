@@ -1,6 +1,6 @@
-import React from 'react';
-import { Loader2, AlertCircle } from 'lucide-react';
-import GlassCard from '../../../components/UI/GlassCard';
+import React from "react";
+import { Loader2, AlertCircle } from "lucide-react";
+import GlassCard from "../../../components/UI/GlassCard";
 
 export const DashboardLoading: React.FC = () => (
   <div className="h-screen flex items-center justify-center bg-slate-950">
@@ -23,8 +23,10 @@ export const DashboardError: React.FC<ErrorProps> = ({ error, onRetry }) => (
         <AlertCircle className="w-6 h-6 text-red-500" />
       </div>
       <h2 className="text-xl font-bold text-white mb-2">Unable to load data</h2>
-      <p className="text-slate-400 mb-6">{error || "An unexpected error occurred while fetching sales data."}</p>
-      <button 
+      <p className="text-slate-400 mb-6">
+        {error || "An unexpected error occurred while fetching sales data."}
+      </p>
+      <button
         type="button"
         onClick={onRetry}
         className="px-4 py-2 bg-indigo-600 text-white rounded-lg font-bold hover:bg-indigo-500 transition-colors shadow-lg shadow-indigo-500/20"
